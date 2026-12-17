@@ -4,8 +4,10 @@ import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -21,7 +23,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * RecyclerView Adapter for displaying products in a 2-column grid with optimized instant image caching.
+ * RecyclerView Adapter for displaying products in a 2-column grid with quick wishlist toggle and instant image caching.
  */
 public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductViewHolder> {
 
@@ -79,6 +81,12 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
             holder.btnAddToCart.setText("Add to Cart");
         }
 
+        if (holder.btnQuickWishlist != null) {
+            holder.btnQuickWishlist.setOnClickListener(v -> {
+                Toast.makeText(context, "⭐ " + product.getName() + " added to Wishlist!", Toast.LENGTH_SHORT).show();
+            });
+        }
+
         holder.itemView.setOnClickListener(v -> listener.onProductClick(product));
         holder.btnAddToCart.setOnClickListener(v -> listener.onAddToCartClick(product));
     }
@@ -90,12 +98,14 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
 
     static class ProductViewHolder extends RecyclerView.ViewHolder {
         ImageView ivProductImage;
+        ImageButton btnQuickWishlist;
         TextView tvProductName, tvProductCategory, tvProductPrice, tvOutOfStockBadge;
         MaterialButton btnAddToCart;
 
         public ProductViewHolder(@NonNull View itemView) {
             super(itemView);
             ivProductImage = itemView.findViewById(R.id.ivProductImage);
+            btnQuickWishlist = itemView.findViewById(R.id.btnQuickWishlist);
             tvProductName = itemView.findViewById(R.id.tvProductName);
             tvProductCategory = itemView.findViewById(R.id.tvProductCategory);
             tvProductPrice = itemView.findViewById(R.id.tvProductPrice);

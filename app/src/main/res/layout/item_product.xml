@@ -26,6 +26,19 @@
                 android:contentDescription="@string/app_name"
                 android:src="@mipmap/ic_launcher" />
 
+            <!-- Quick Wishlist Heart Button -->
+            <ImageButton
+                android:id="@+id/btnQuickWishlist"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_alignParentTop="true"
+                android:layout_alignParentEnd="true"
+                android:layout_margin="8dp"
+                android:background="@drawable/bg_role_badge"
+                android:contentDescription="@string/app_name"
+                android:src="@android:drawable/btn_star"
+                app:tint="@color/white" />
+
             <!-- Out of Stock Badge -->
             <TextView
                 android:id="@+id/tvOutOfStockBadge"
