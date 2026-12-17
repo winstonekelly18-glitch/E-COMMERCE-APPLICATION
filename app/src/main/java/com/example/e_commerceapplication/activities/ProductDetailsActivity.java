@@ -4,9 +4,12 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.ImageButton;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.RatingBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -18,11 +21,13 @@ import com.example.e_commerceapplication.adapters.ProductAdapter;
 import com.example.e_commerceapplication.adapters.ReviewAdapter;
 import com.example.e_commerceapplication.database.LocalCartItem;
 import com.example.e_commerceapplication.models.Product;
+import com.example.e_commerceapplication.models.Review;
 import com.example.e_commerceapplication.repository.Resource;
 import com.example.e_commerceapplication.viewmodels.AuthViewModel;
 import com.example.e_commerceapplication.viewmodels.CartViewModel;
 import com.example.e_commerceapplication.viewmodels.ProductViewModel;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.textfield.TextInputEditText;
 import com.google.firebase.auth.FirebaseUser;
 
 import java.util.ArrayList;
@@ -30,14 +35,14 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Displays full product information, quantity selection, stock status, reviews, wishlist toggle, and related products.
+ * Displays full product information, quantity selection, stock status, reviews, wishlist toggle, and review submission dialog.
  */
 public class ProductDetailsActivity extends AppCompatActivity implements ProductAdapter.OnProductClickListener {
 
     private ImageView ivDetailProductImage;
     private ImageButton btnWishlistToggle, btnQtyDecrease, btnQtyIncrease;
     private TextView tvDetailProductName, tvDetailProductPrice, tvStockStatus, tvDetailProductCategory, tvDetailDescription, tvDetailQuantity;
-    private MaterialButton btnAddToCartDetail;
+    private MaterialButton btnAddToCartDetail, btnAddReview;
     private RecyclerView rvReviews, rvRelatedProducts;
 
     private Product product;
@@ -87,6 +92,7 @@ public class ProductDetailsActivity extends AppCompatActivity implements Product
         tvDetailQuantity = findViewById(R.id.tvDetailQuantity);
 
         btnAddToCartDetail = findViewById(R.id.btnAddToCartDetail);
+        btnAddReview = findViewById(R.id.btnAddReview);
         rvReviews = findViewById(R.id.rvReviews);
         rvRelatedProducts = findViewById(R.id.rvRelatedProducts);
 
@@ -166,6 +172,47 @@ public class ProductDetailsActivity extends AppCompatActivity implements Product
             cartViewModel.addToCart(cartItem);
             Toast.makeText(this, selectedQuantity + "x " + product.getName() + " added to cart!", Toast.LENGTH_SHORT).show();
         });
+
+        if (btnAddReview != null) {
+            btnAddReview.setOnClickListener(v -> showWriteReviewDialog());
+        }
+    }
+
+    private void showWriteReviewDialog() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("Write a Review for " + product.getName());
+
+        LinearLayout layout = new LinearLayout(this);
+        layout.setOrientation(LinearLayout.VERTICAL);
+        layout.setPadding(40, 20, 40, 20);
+
+        RatingBar ratingBar = new RatingBar(this);
+        ratingBar.setNumStars(5);
+        ratingBar.setStepSize(1.0f);
+        ratingBar.setRating(5.0f);
+        layout.addView(ratingBar);
+
+        TextInputEditText etComment = new TextInputEditText(this);
+        etComment.setHint("Write your review comment...");
+        layout.addView(etComment);
+
+        builder.setView(layout);
+        builder.setPositiveButton("Submit Review", (dialog, which) -> {
+            String comment = etComment.getText() != null ? etComment.getText().toString().trim() : "";
+            float rating = ratingBar.getRating();
+
+            FirebaseUser user = authViewModel.getCurrentUser();
+            String userName = (user != null && user.getDisplayName() != null && !user.getDisplayName().isEmpty()) ? user.getDisplayName() : "Winstone Kelly";
+            String userId = user != null ? user.getUid() : "u1";
+
+            Review newReview = new Review("rev_" + System.currentTimeMillis(), product.getProductId(), userId, userName, rating, comment.isEmpty() ? "Great product!" : comment, System.currentTimeMillis());
+            productViewModel.addProductReview(newReview).observe(this, resource -> {
+                Toast.makeText(this, "Thank you for your review! ⭐", Toast.LENGTH_SHORT).show();
+                loadReviews();
+            });
+        });
+        builder.setNegativeButton("Cancel", null);
+        builder.show();
     }
 
     private void loadReviews() {
