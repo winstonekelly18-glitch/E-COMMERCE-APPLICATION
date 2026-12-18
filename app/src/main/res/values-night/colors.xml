@@ -1,33 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Brand Colors (Night Mode) -->
-    <color name="brand_green">#3DDC84</color>
-    <color name="brand_green_dark">#00A650</color>
-    <color name="bg_light">#121212</color>
-    <color name="surface_light">#1E1E1E</color>
-    <color name="text_primary_light">#ECEFEE</color>
-    <color name="text_secondary_light">#A3ADA8</color>
-    <color name="error_red">#EF9A9A</color>
-    <color name="warning_orange">#FFB74D</color>
-    <color name="success_green">#81C784</color>
+    <!-- Rich Material Design 3 Dark Mode Palette -->
+    <color name="brand_green">#00A86B</color>
+    <color name="brand_green_dark">#00875A</color>
+    <color name="bg_light">#12181B</color>
+    <color name="surface_light">#1E262B</color>
+    <color name="text_primary_light">#F1F5F9</color>
+    <color name="text_secondary_light">#94A3B8</color>
 
-    <!-- Aliases for Compatibility -->
-    <color name="primary">#3DDC84</color>
-    <color name="primary_variant">#00A650</color>
+    <color name="error_red">#EF5350</color>
+    <color name="warning_orange">#FFB74D</color>
+    <color name="success_green">#66BB6A</color>
+
+    <!-- Aliases & UI Attributes -->
+    <color name="primary">#00A86B</color>
+    <color name="primary_variant">#00875A</color>
     <color name="on_primary">#00391A</color>
-    <color name="primary_container">#005227</color>
-    <color name="on_primary_container">#88FFAE</color>
-    <color name="secondary">#81D4FA</color>
+    <color name="primary_container">#1E3A2B</color>
+    <color name="on_primary_container">#A3F3C6</color>
+
+    <color name="secondary">#38BDF8</color>
     <color name="on_secondary">#00344A</color>
+
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="background_light">#121212</color>
-    <color name="on_surface_light">#ECEFEE</color>
-    <color name="status_paid">#81C784</color>
+    <color name="background_light">#12181B</color>
+    <color name="on_surface_light">#F1F5F9</color>
+
+    <color name="status_paid">#66BB6A</color>
     <color name="status_pending">#FFB74D</color>
-    <color name="status_failed">#EF9A9A</color>
-    <color name="status_shipped">#64B5F6</color>
-    <color name="low_stock_red">#EF9A9A</color>
-    <color name="out_of_stock_gray">#B0BEC5</color>
-    <color name="card_stroke">#333333</color>
+    <color name="status_failed">#EF5350</color>
+    <color name="status_shipped">#38BDF8</color>
+    <color name="low_stock_red">#EF5350</color>
+    <color name="out_of_stock_gray">#64748B</color>
+    <color name="card_stroke">#2A343B</color>
 </resources>
