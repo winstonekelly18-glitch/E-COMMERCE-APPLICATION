@@ -7,7 +7,7 @@ import java.util.Locale;
 import java.util.Random;
 
 /**
- * Utility functions for validating user inputs and formatting phone numbers to Safaricom Daraja 2547XXXXXXXX standard.
+ * Utility functions for input validation, sanitization against XSS/injection, and formatting phone numbers to 2547XXXXXXXX standard.
  */
 public class ValidationUtils {
 
@@ -17,6 +17,18 @@ public class ValidationUtils {
 
     public static boolean isValidPassword(String password) {
         return password != null && password.length() >= 8;
+    }
+
+    /**
+     * Sanitizes text inputs against HTML/XSS script injections.
+     */
+    public static String sanitizeInput(String input) {
+        if (input == null) return "";
+        return input.trim()
+                .replace("<", "&lt;")
+                .replace(">", "&gt;")
+                .replace("'", "&#39;")
+                .replace("\"", "&quot;");
     }
 
     /**
