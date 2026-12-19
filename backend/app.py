@@ -1,5 +1,6 @@
 import os
 import time
+import re
 from flask import Flask, request, jsonify
 from dotenv import load_dotenv
 import firebase_admin
@@ -9,6 +10,14 @@ from daraja import DarajaClient
 load_dotenv()
 
 app = Flask(__name__)
+
+# Security Hardening: Enforce HTTPS Security Response Headers
+@app.after_request
+def add_security_headers(response):
+    response.headers['X-Content-Type-Options'] = 'nosniff'
+    response.headers['X-Frame-Options'] = 'DENY'
+    response.headers['X-XSS-Protection'] = '1; mode=block'
+    return response
 
 # Initialize Firebase Admin SDK safely
 cred_path = os.getenv("FIREBASE_SERVICE_ACCOUNT_KEY", "serviceAccountKey.json")
@@ -34,6 +43,11 @@ daraja_client = DarajaClient(
     callback_url=os.getenv("DARAJA_CALLBACK_URL", "https://example.ngrok.io/api/mpesa/callback"),
     env=os.getenv("DARAJA_ENV", "sandbox")
 )
+
+def sanitize_str(val):
+    if not val:
+        return ""
+    return re.sub(r'[^\w\s\-\+]', '', str(val)).strip()
 
 def verify_token(req):
     """
@@ -61,8 +75,8 @@ def stk_push():
         return jsonify({"success": False, "message": "Unauthorized request"}), 401
 
     data = request.json or {}
-    order_ref = data.get("orderReference")
-    phone_number = data.get("phoneNumber")
+    order_ref = sanitize_str(data.get("orderReference"))
+    phone_number = sanitize_str(data.get("phoneNumber"))
 
     if not order_ref or not phone_number:
         return jsonify({"success": False, "message": "orderReference and phoneNumber are required"}), 400
@@ -187,6 +201,7 @@ def check_status(order_ref):
     GET /api/mpesa/status/<orderRef>
     Returns real-time payment status from Firestore for polling Android client.
     """
+    order_ref = sanitize_str(order_ref)
     payment_status = "PENDING"
     order_status = "PENDING_PAYMENT"
     receipt = ""

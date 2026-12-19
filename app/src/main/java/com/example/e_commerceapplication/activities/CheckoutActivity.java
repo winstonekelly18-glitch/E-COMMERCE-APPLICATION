@@ -3,6 +3,7 @@ package com.example.e_commerceapplication.activities;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.view.WindowManager;
 import android.widget.ProgressBar;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
@@ -35,6 +36,7 @@ import java.util.Random;
 /**
  * CheckoutActivity collects delivery information, calculates total, validates promo code,
  * supports M-Pesa Express STK Push, In-App M-Pesa Wallet Balance, and GPS location detection.
+ * Protected with WindowManager.FLAG_SECURE against screen capture attacks.
  */
 public class CheckoutActivity extends AppCompatActivity {
 
@@ -58,6 +60,10 @@ public class CheckoutActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        // Security Hardening: Protect checkout details against screen capture & recording
+        getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE);
+
         setContentView(R.layout.activity_checkout);
 
         authViewModel = new ViewModelProvider(this).get(AuthViewModel.class);

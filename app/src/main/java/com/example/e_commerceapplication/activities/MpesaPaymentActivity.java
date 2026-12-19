@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.View;
+import android.view.WindowManager;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -30,6 +31,7 @@ import java.util.Random;
 /**
  * MpesaPaymentActivity handles sending STK Push request via Python Flask backend,
  * displaying real-time progress, auto-polling payment status, and instant demo simulation.
+ * Protected with WindowManager.FLAG_SECURE against screen capturing attacks.
  */
 public class MpesaPaymentActivity extends AppCompatActivity {
 
@@ -56,6 +58,10 @@ public class MpesaPaymentActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        // Security Hardening: Block screenshots and screen recordings on payment screen
+        getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE);
+
         setContentView(R.layout.activity_mpesa_payment);
 
         orderRef = getIntent().getStringExtra("orderReference");
