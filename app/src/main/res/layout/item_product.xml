@@ -39,6 +39,22 @@
                 android:src="@android:drawable/btn_star"
                 app:tint="@color/white" />
 
+            <!-- Jumia Style Discount Tag -->
+            <TextView
+                android:id="@+id/tvDiscountTag"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentBottom="true"
+                android:layout_alignParentStart="true"
+                android:layout_margin="6dp"
+                android:background="@color/brand_orange"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="2dp"
+                android:text="-15% OFF"
+                android:textColor="@color/white"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
             <!-- Out of Stock Badge -->
             <TextView
                 android:id="@+id/tvOutOfStockBadge"
