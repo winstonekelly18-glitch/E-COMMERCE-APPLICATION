@@ -1,33 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Rich Material Design 3 Dark Mode Palette -->
-    <color name="brand_green">#00A86B</color>
-    <color name="brand_green_dark">#00875A</color>
-    <color name="bg_light">#12181B</color>
-    <color name="surface_light">#1E262B</color>
-    <color name="text_primary_light">#F1F5F9</color>
-    <color name="text_secondary_light">#94A3B8</color>
+    <!-- Friendly Jumia-Style Dark Mode Palette -->
+    <color name="brand_orange">#FF9900</color>
+    <color name="brand_orange_dark">#F68B1E</color>
+    <color name="brand_green">#00C853</color>
+    <color name="bg_light">#12171A</color>
+    <color name="surface_light">#1E252B</color>
+    <color name="text_primary_light">#F3F4F6</color>
+    <color name="text_secondary_light">#9CA3AF</color>
 
     <color name="error_red">#EF5350</color>
     <color name="warning_orange">#FFB74D</color>
-    <color name="success_green">#66BB6A</color>
+    <color name="success_green">#00C853</color>
 
-    <!-- Aliases & UI Attributes -->
-    <color name="primary">#00A86B</color>
-    <color name="primary_variant">#00875A</color>
-    <color name="on_primary">#00391A</color>
-    <color name="primary_container">#1E3A2B</color>
-    <color name="on_primary_container">#A3F3C6</color>
+    <!-- Material 3 Color Aliases -->
+    <color name="primary">#FF9900</color>
+    <color name="primary_variant">#F68B1E</color>
+    <color name="on_primary">#2D1400</color>
+    <color name="primary_container">#3D2000</color>
+    <color name="on_primary_container">#FFDDB8</color>
 
-    <color name="secondary">#38BDF8</color>
-    <color name="on_secondary">#00344A</color>
+    <color name="secondary">#00C853</color>
+    <color name="on_secondary">#003814</color>
 
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="background_light">#12181B</color>
-    <color name="on_surface_light">#F1F5F9</color>
+    <color name="background_light">#12171A</color>
+    <color name="on_surface_light">#F3F4F6</color>
 
-    <color name="status_paid">#66BB6A</color>
+    <color name="status_paid">#00C853</color>
     <color name="status_pending">#FFB74D</color>
     <color name="status_failed">#EF5350</color>
     <color name="status_shipped">#38BDF8</color>
